@@ -1,0 +1,77 @@
+<html>
+<head>
+<title>Payment Page</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(120deg,#ff512f,#dd2476);
+text-align:center;
+}
+.box{
+background:white;
+width:60%;
+margin:50px auto;
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 20px black;
+}
+.item{
+background:#eee;
+padding:15px;
+margin:10px;
+border-radius:15px;
+}
+button{
+background:#28a745;
+color:white;
+border:0;
+padding:15px 30px;
+border-radius:20px;
+}
+.pay{
+background:#f5f5f5;
+padding:20px;
+border-radius:20px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🛒 Your Order</h1>
+<div id="items"></div>
+<h2>Total Amount: ₹<span id="total"></span></h2>
+<h2>Payment Method</h2>
+<div class="pay">
+<input type="radio" name="payment">
+💵 Cash On Delivery
+<br><br>
+<input type="radio" name="payment">
+📱 UPI Payment
+<br><br>
+<input type="radio" name="payment">
+💳 Card Payment
+</div>
+<br>
+<button onclick="order()">
+Place Order
+</button>
+</div>
+<script>
+let cart=JSON.parse(localStorage.getItem("cart")) || [];
+let total=localStorage.getItem("total");
+let list="";
+for(let i=0;i<cart.length;i++)
+{
+list += "<div class='item'>"+cart[i]+"</div>";
+}
+document.getElementById("items").innerHTML=list;
+document.getElementById("total").innerHTML=total;
+function order()
+{
+alert("Order Placed Successfully ❤️");
+localStorage.clear();
+}
+</script>
+</body>
+</html>
